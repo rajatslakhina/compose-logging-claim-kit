@@ -57,7 +57,7 @@ Some of what the measurements showed (Compose 2.32.4, Engine 27.4, the daemon's 
 ## Install
 
 ```swift
-.package(url: "https://github.com/rajatslakhina/compose-logging-claim-kit.git", from: "1.0.0")
+.package(url: "https://github.com/rajatslakhina/compose-logging-claim-kit.git", from: "1.0.1")
 ```
 
 ## Usage
@@ -123,7 +123,7 @@ wrong twice, and its rewrite holds on four. A last turn repeats a mistake and th
 ![Quality gates](Screenshots/quality-gates.svg)
 
 - `swift build --build-tests`: 0 warnings, 0 errors (Swift 6.4.4).
-- `swift test --enable-code-coverage --no-parallel`: 33 tests in 10 suites, 0 failures.
+- `swift test --enable-code-coverage --no-parallel`: 34 tests in 10 suites, 0 failures.
 - `llvm-cov report`: 100.00% of lines (1037) and functions on all 16 library files (regions 99.28%).
 - `swiftlint lint --strict`: 0 violations (SwiftLint 0.63.2).
 - Parity: of the 62 oracle cases the reader can judge, the compose-file reader finds a problem in exactly the 26 that
@@ -144,11 +144,13 @@ wrong twice, and its rewrite holds on four. A last turn repeats a mistake and th
     caught; 0 of 40 neighbours read.
 - Neighbours and plain talk (`AdjacentTests`): Python, Go and Kubernetes logging, logrotate, Fluent Bit, Promtail,
   restart policies, environment values, resource limits, `docker compose logs` flags, history ("Before Docker 20.10
-  ..."), CI "deploy" and "logs" talk, and short replies to two-topic questions read nothing.
-- Cross-kit: built from the umbrella demo's released versions, 24 sibling kits (every Docker and Compose kit, plus
+  ..."), CI "deploy" and "logs" talk, and short replies to two-topic questions read nothing; eight true statements from the
+  other side of a fact (found after 1.0.0, see Changes) flag nothing.
+- Cross-kit (re-run on 1.0.1 with all four sets): built from the umbrella demo's released versions, 24 sibling kits (every Docker and Compose kit, plus
   YAML, unit and arithmetic) flag 0 of this kit's 120 correct answers; this kit reads 0 of the 2273 answers in the
-  siblings' 42 blind-set files.
-- Linux: `swift:6.0` container: 0 diagnostics, 33 tests pass, demo output byte-identical to macOS
+  siblings' 42 blind-set files. As a control, the same harness run on this kit's own four sets reads 85 of 200 and
+  flags 37 (the 10, 9, 10 and 8 caught), so the zero is not the harness.
+- Linux: `swift:6.0` container: 0 diagnostics, 34 tests pass (1.0.1), demo output byte-identical to macOS
   (md5 `ae8fe891...`).
 
 ## Limits
@@ -165,6 +167,18 @@ wrong twice, and its rewrite holds on four. A last turn repeats a mistake and th
 
 ## Changes
 
+- **1.0.1** (2026-12-21). A probe of the released 1.0.0 with true statements from the other side of each fact
+  flagged all eight: "`max-file` works together with `max-size`" (read as "`max-file` alone rotates"), "`compress:
+  "true"` works with `max-file: "3"`", "`docker compose config` catches an unquoted `compress: true`" and "... rejects
+  `driver_opts`" (Compose's schema does catch those; only option names and values slip through), "Rotated files are
+  kept until `max-file` is reached, and `docker logs` still reads them", "`compress` must be a quoted string", and
+  "If nothing in `logging:` changed, `docker compose up -d` keeps the same container". In an app each would have been
+  a wrong note under a correct answer. 1.0.1 reads `max-file` alone only with words that say alone, lets "needs
+  `max-size`" carry its own polarity, keeps `compress`'s "works with" to one-file contexts, puts schema words out of
+  the `config` cue, reads rotated-out lines only with words that say rotated out ("older lines", not "rotated
+  files"), sends `compress` to the boolean cue, treats an unchanged file as out of scope, and no longer treats the
+  bare word "older" as history. The eight sentences are in `AdjacentTests`; 28 more true statements of the same kind
+  flag nothing. Blind sets 1-4, parity, coverage and the demo output are unchanged.
 - **1.0.0** (2026-12-21). First release.
 
 ## License

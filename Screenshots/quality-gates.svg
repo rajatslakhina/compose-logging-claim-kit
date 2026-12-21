@@ -8,7 +8,7 @@
 <rect x="20" y="104" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="123" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="123" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">swift&#160;test&#160;--enable-code-coverage</text>
-<text x="520" y="123" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">33&#160;tests&#160;in&#160;10&#160;suites,&#160;0&#160;failures</text>
+<text x="520" y="123" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">34&#160;tests&#160;in&#160;10&#160;suites,&#160;0&#160;failures</text>
 <rect x="20" y="138" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="157" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="157" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">llvm-cov&#160;report</text>
@@ -36,5 +36,5 @@
 <rect x="20" y="342" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="361" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="361" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">Linux&#160;(swift:6.0)</text>
-<text x="520" y="361" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;diagnostics,&#160;33&#160;tests,&#160;demo&#160;byte-identical</text>
+<text x="520" y="361" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;diagnostics,&#160;34&#160;tests,&#160;demo&#160;byte-identical</text>
 </svg>

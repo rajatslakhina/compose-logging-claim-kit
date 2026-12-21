@@ -25,6 +25,9 @@ enum Cue {
     static let none = ["driver: none", "none driver", "driver none", "none logging driver", "none log driver",
                        "logging driver none", "log driver none", "driver to none", "driver set to none",
                        "driver is none", "drivers: none", "logging: none"]
+    /// "If nothing changed": a clause about an unchanged file says nothing about applying a change.
+    static let unchanged = ["nothing changed", "nothing in", "unchanged", "if nothing", "no changes", "no change",
+                            "didn't change", "hasn't changed", "has not changed", "not changed", "same file"]
     /// Words that put a change on the `logging:` block itself.
     static let loggingBlock = ["logging", "logging:", "log settings", "logging settings", "log options",
                                "logging options", "logging config", "logging configuration", "log config",

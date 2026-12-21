@@ -1,9 +1,9 @@
 [["swift build --build-tests", "0 warnings, 0 errors (Swift 6.4.4)"],
- ["swift test --enable-code-coverage", "33 tests in 10 suites, 0 failures"],
+ ["swift test --enable-code-coverage", "34 tests in 10 suites, 0 failures"],
  ["llvm-cov report", "100.00% lines (1037) and functions, 16 of 16 files"],
  ["swiftlint lint --strict", "0 violations (SwiftLint 0.63.2, 23 files)"],
  ["Parity with the oracle (65 cases)", "26 refused found, 36 accepted clean, 2 host-only left alone"],
  ["Blind set 4 (unseen, measured once)", "0 of 30 correct flagged, 8 of 10 caught, 0 of 10 read"],
  ["Blind sets 1-4 on the released tree", "0 of 120 flagged; 10, 9, 10, 8 caught; 0 of 40 read"],
  ["Cross-kit (24 sibling kits)", "siblings flag 0 of 120; this kit reads 0 of 2273"],
- ["Linux (swift:6.0)", "0 diagnostics, 33 tests, demo byte-identical"]]
+ ["Linux (swift:6.0)", "0 diagnostics, 34 tests, demo byte-identical"]]

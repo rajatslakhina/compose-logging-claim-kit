@@ -66,6 +66,26 @@ struct AdjacentTests {
         (loggingQuestion, "The local driver compresses rotated files by default.")
     ]
 
+    /// True statements from the other side of a fact, found by a probe after 1.0.0 was tagged: 1.0.0 flagged all
+    /// eight (`max-file` with `max-size`, `compress` with three files, what `docker compose config` does catch,
+    /// rotated files still within `max-file`, `compress` as a quoted string, an unchanged `logging:` block).
+    static let otherSide = [
+        "`max-file` works together with `max-size`.",
+        "`max-file: 3` together with `max-size: 10m` keeps only three files.",
+        "`compress: \"true\"` works with `max-file: \"3\"`.",
+        "`docker compose config` catches an unquoted `compress: true`.",
+        "`docker compose config` rejects `driver_opts` under `logging:`.",
+        "Rotated files are kept until `max-file` is reached, and `docker logs` still reads them.",
+        "`compress` must be a quoted string.",
+        "If nothing in `logging:` changed, `docker compose up -d` keeps the same container."
+    ]
+
+    @Test(arguments: otherSide)
+    func theOtherSideIsNotFlagged(answer: String) {
+        let report = checker.check(answer, context: "How do I cap container logs in docker compose?")
+        #expect(report.flagged.isEmpty, "\(answer): \(report.findings)")
+    }
+
     @Test func plainTalkReadsNothingWrong() {
         for (question, answer) in Self.plainTalk {
             let report = checker.check(answer, context: question)

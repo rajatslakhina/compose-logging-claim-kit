@@ -42,7 +42,8 @@ extension FactCue {
                         "recreate", "recreates", "recreated", "recreating", "same container", "only restarts",
                         "just restarts", "up -d", "--force-recreate", "force-recreate", "keeps running with"],
                 elsewhere: ["restart:", "restart policy", "restart policies", "unless-stopped", "on-failure",
-                            "restart: always", "daemon", "pipeline", "job", "workflow", "runner", "ci"]),
+                            "restart: always", "daemon", "pipeline", "job", "workflow", "runner", "ci"]
+                    + Cue.unchanged),
         FactCue(fact: .upRecreates,
                 subjects: ["docker compose up -d", "compose up -d", "up -d", "docker compose up", "compose up",
                            "docker-compose up", "docker-compose up -d"],
@@ -54,7 +55,7 @@ extension FactCue {
                         "have to force", "must force", "only with --force-recreate", "down first", "need to down",
                         "have to down", "must down", "remove the container first", "only recreates if",
                         "only if the image"],
-                elsewhere: Cue.none + ["attached", "foreground", "without -d", "output", "prints", "build", "--build",
-                                       "image"])
+                elsewhere: Cue.none + Cue.unchanged + ["attached", "foreground", "without -d", "output", "prints",
+                                                       "build", "--build", "image"])
     ]
 }

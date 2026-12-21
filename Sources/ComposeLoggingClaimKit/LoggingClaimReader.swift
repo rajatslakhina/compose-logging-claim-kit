@@ -73,7 +73,9 @@ public struct LoggingClaimReader: Sendable {
     }
 
     /// Words that put a clause in the past, or in an old version.
-    static let history = ["used to", "older", "before compose v2", "before v2", "pre-v2", "v1 days", "v1", "back then",
+    /// Not the bare word "older": "older log lines" are lines, not history.
+    static let history = ["used to", "older docker", "older compose", "older engine", "older engines", "older releases",
+                          "older release", "before compose v2", "before v2", "pre-v2", "v1 days", "v1", "back then",
                           "previously", "originally", "historically", "in the past", "earlier versions",
                           "old versions", "older versions", "compose v1", "docker-compose v1", "back in", "years ago",
                           "before docker 20.10", "before 20.10", "prior to 20.10", "until 20.10", "pre-20.10",

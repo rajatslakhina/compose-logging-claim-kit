@@ -1,9 +1,9 @@
 extension FactCue {
     static let reading: [FactCue] = [
         FactCue(fact: .rotatedLinesKept,
-                subjects: ["rotated", "rotated-out", "rotated out", "old lines", "older lines", "old logs",
-                           "older logs", "older log lines", "rotated logs", "rotated files", "after rotation",
-                           "rotation", "earlier lines", "earlier output"],
+                subjects: ["rotated-out", "rotated out", "old lines", "older lines", "old logs", "older logs",
+                           "older log lines", "earlier lines", "earlier output", "oldest lines", "oldest logs",
+                           "lines beyond", "beyond max-file", "past max-file"],
                 alsoNeeds: [Cue.reading + ["still", "archived", "archive", "kept", "lost", "gone", "deleted",
                                            "discarded", "dropped", "removed", "see", "read", "visible"]],
                 does: ["still shows", "still show", "still see", "still readable", "still there", "kept", "keeps",
@@ -12,7 +12,9 @@ extension FactCue {
                        "can't read", "cannot read"],
                 keeps: ["gone", "lost", "deleted", "discarded", "dropped", "removed", "only shows", "only show",
                         "only the last", "only the latest", "only recent", "only the newest", "overwritten",
-                        "nothing is lost", "never lost"]),
+                        "nothing is lost", "never lost"],
+                elsewhere: ["until max-file", "up to max-file", "within max-file", "max-file is reached",
+                            "kept until", "still on disk", "current files", "remaining files"]),
         FactCue(fact: .remoteDriversReadable, subjects: Cue.reading, alsoNeeds: [Cue.remote],
                 does: ["works", "work", "still works", "shows", "show", "reads", "read", "can read", "still read",
                        "still shows", "displays", "returns", "available", "keeps working", "dual logging",
