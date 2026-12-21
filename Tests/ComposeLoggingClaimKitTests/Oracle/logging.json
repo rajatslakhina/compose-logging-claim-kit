@@ -1,0 +1,2153 @@
+{
+ "cases": {
+  "anchorLogging": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "3",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "x-logging: &default-logging\n  driver: json-file\n  options:\n    max-size: \"10m\"\n    max-file: \"3\"\nservices:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging: *default-logging\n",
+   "inspect": {
+    "id": "167fe42f7a19",
+    "log": {
+     "Config": {
+      "max-file": "3",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "asyncBoolean": {
+   "action": "create",
+   "config": {
+    "error": "validating asyncBoolean/compose.yaml: services.s.logging.options.fluentd-async must be a string, number or null",
+    "exit": 15,
+    "model": null,
+    "warnings": []
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: fluentd\n      options:\n        fluentd-async: true\n"
+  },
+  "bareNumberMaxFile": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "3",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: 3\n",
+   "inspect": {
+    "id": "fd39ac812acd",
+    "log": {
+     "Config": {
+      "max-file": "3",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "bareNumberMaxSize": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "1048576"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: 1048576\n",
+   "inspect": {
+    "id": "f4e2ca64349b",
+    "log": {
+     "Config": {
+      "max-size": "1048576"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "changedLogging": {
+   "before": {
+    "id": "516523cd9b3e",
+    "log": {
+     "Config": {
+      "max-size": "1m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "running"
+    }
+   },
+   "file": "    command: [\"sleep\", \"60\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"1m\"\n",
+   "logsAfterDown": {
+    "error": "",
+    "exit": 0,
+    "lines": 0
+   },
+   "restart": {
+    "after": {
+     "id": "516523cd9b3e",
+     "log": {
+      "Config": {
+       "max-size": "1m"
+      },
+      "Type": "json-file"
+     },
+     "state": {
+      "Error": "",
+      "ExitCode": 0,
+      "Status": "running"
+     }
+    },
+    "exit": 0
+   },
+   "second": "    command: [\"sleep\", \"60\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"5m\"\n",
+   "up": {
+    "after": {
+     "id": "3f60e2599a8c",
+     "log": {
+      "Config": {
+       "max-size": "5m"
+      },
+      "Type": "json-file"
+     },
+     "state": {
+      "Error": "",
+      "ExitCode": 0,
+      "Status": "running"
+     }
+    },
+    "exit": 0
+   }
+  },
+  "compressBoolean": {
+   "action": "up",
+   "config": {
+    "error": "validating compressBoolean/compose.yaml: services.s.logging.options.compress must be a string, number or null",
+    "exit": 15,
+    "model": null,
+    "warnings": []
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        compress: true\n"
+  },
+  "compressMaxFileOne": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "compress": "true",
+      "max-file": "1",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: failed to create task for container: failed to initialize logging driver: compress cannot be true when max-file is less than 2 or max-size is not set",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"1\"\n        compress: \"true\"\n",
+   "inspect": {
+    "id": "99e752b8946c",
+    "log": {
+     "Config": {
+      "compress": "true",
+      "max-file": "1",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "failed to create task for container: failed to initialize logging driver: compress cannot be true when max-file is less than 2 or max-size is not set",
+     "ExitCode": 128,
+     "Status": "created"
+    }
+   }
+  },
+  "compressOnGelf": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "gelf",
+     "options": {
+      "compress": "true",
+      "gelf-address": "udp://127.0.0.1:12201"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt \"compress\" for gelf log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: gelf\n      options:\n        gelf-address: \"udp://127.0.0.1:12201\"\n        compress: \"true\"\n",
+   "inspect": null
+  },
+  "compressOneFile": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "compress": "true",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: failed to create task for container: failed to initialize logging driver: compress cannot be true when max-file is less than 2 or max-size is not set",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        compress: \"true\"\n",
+   "inspect": {
+    "id": "c80e520f10f5",
+    "log": {
+     "Config": {
+      "compress": "true",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "failed to create task for container: failed to initialize logging driver: compress cannot be true when max-file is less than 2 or max-size is not set",
+     "ExitCode": 128,
+     "Status": "created"
+    }
+   }
+  },
+  "compressOneFileCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "compress": "true",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        compress: \"true\"\n",
+   "inspect": {
+    "id": "56e06a9ae119",
+    "log": {
+     "Config": {
+      "compress": "true",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "created"
+    }
+   }
+  },
+  "compressThreeFiles": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "compress": "true",
+      "max-file": "3",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        compress: \"true\"\n",
+   "inspect": {
+    "id": "0b91dd7fcbc4",
+    "log": {
+     "Config": {
+      "compress": "true",
+      "max-file": "3",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "defaultDriver": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": null,
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n",
+   "inspect": {
+    "id": "4cbec1e75f78",
+    "log": {
+     "Config": {},
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "driverOptsKey": {
+   "action": "up",
+   "config": {
+    "error": "validating driverOptsKey/compose.yaml: services.s.logging Additional property driver_opts is not allowed",
+    "exit": 15,
+    "model": null,
+    "warnings": []
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      driver_opts:\n        max-size: \"10m\"\n"
+  },
+  "dualLoggingOff": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "syslog",
+     "options": {
+      "cache-disabled": "true",
+      "syslog-address": "udp://127.0.0.1:514"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: syslog\n      options:\n        syslog-address: \"udp://127.0.0.1:514\"\n        cache-disabled: \"true\"\n",
+   "inspect": {
+    "id": "66106e451c1c",
+    "log": {
+     "Config": {
+      "cache-disabled": "true",
+      "syslog-address": "udp://127.0.0.1:514"
+     },
+     "Type": "syslog"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "warning: \"Can't retrieve logs for \\\"dualloggingoff-s-1\\\": Error response from daemon: configured logging driver does not support reading\"",
+     "exit": 0,
+     "lines": 0,
+     "stdout": ""
+    },
+    "docker": {
+     "bytes": 0,
+     "error": "Error response from daemon: configured logging driver does not support reading",
+     "exit": 1,
+     "lines": 0,
+     "stdout": ""
+    }
+   }
+  },
+  "fluentdAsync": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "fluentd",
+     "options": {
+      "fluentd-address": "127.0.0.1:24224",
+      "fluentd-async": "true"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: fluentd\n      options:\n        fluentd-address: \"127.0.0.1:24224\"\n        fluentd-async: \"true\"\n",
+   "inspect": {
+    "id": "7ca3e1022a89",
+    "log": {
+     "Config": {
+      "fluentd-address": "127.0.0.1:24224",
+      "fluentd-async": "true"
+     },
+     "Type": "fluentd"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "fluentdNoServer": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "fluentd",
+     "options": {
+      "fluentd-address": "127.0.0.1:24224"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: failed to create task for container: failed to initialize logging driver: dial tcp 127.0.0.1:24224: connect: connection refused",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: fluentd\n      options:\n        fluentd-address: \"127.0.0.1:24224\"\n",
+   "inspect": {
+    "id": "54efaaa3df56",
+    "log": {
+     "Config": {
+      "fluentd-address": "127.0.0.1:24224"
+     },
+     "Type": "fluentd"
+    },
+    "state": {
+     "Error": "failed to create task for container: failed to initialize logging driver: dial tcp 127.0.0.1:24224: connect: connection refused",
+     "ExitCode": 128,
+     "Status": "created"
+    }
+   }
+  },
+  "gelfNoAddress": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "gelf"
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: gelf-address is a required parameter",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: gelf\n",
+   "inspect": null
+  },
+  "gelfUdp": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "gelf",
+     "options": {
+      "gelf-address": "udp://127.0.0.1:12201"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: gelf\n      options:\n        gelf-address: \"udp://127.0.0.1:12201\"\n",
+   "inspect": {
+    "id": "7a8a1ecbad9a",
+    "log": {
+     "Config": {
+      "gelf-address": "udp://127.0.0.1:12201"
+     },
+     "Type": "gelf"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 1,
+     "stdout": "hello-from-s\n"
+    },
+    "docker": {
+     "bytes": 13,
+     "error": "",
+     "exit": 0,
+     "lines": 1,
+     "stdout": "hello-from-s\n"
+    }
+   }
+  },
+  "gelfUdpAgain": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "gelf",
+     "options": {
+      "gelf-address": "udp://127.0.0.1:12201"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: gelf\n      options:\n        gelf-address: \"udp://127.0.0.1:12201\"\n",
+   "inspect": {
+    "id": "084d1770328d",
+    "log": {
+     "Config": {
+      "gelf-address": "udp://127.0.0.1:12201"
+     },
+     "Type": "gelf"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 1,
+     "stdout": "hello-from-s\n"
+    },
+    "docker": {
+     "bytes": 13,
+     "error": "",
+     "exit": 0,
+     "lines": 1,
+     "stdout": "hello-from-s\n"
+    }
+   }
+  },
+  "gelfUdpSlow": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "gelf",
+     "options": {
+      "gelf-address": "udp://127.0.0.1:12201"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; sleep 1; echo second-line; sleep 1\"]\n    logging:\n      driver: gelf\n      options:\n        gelf-address: \"udp://127.0.0.1:12201\"\n",
+   "inspect": {
+    "id": "028171bbabc9",
+    "log": {
+     "Config": {
+      "gelf-address": "udp://127.0.0.1:12201"
+     },
+     "Type": "gelf"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 1,
+     "stdout": "hello-from-s\n"
+    },
+    "docker": {
+     "bytes": 13,
+     "error": "",
+     "exit": 0,
+     "lines": 1,
+     "stdout": "hello-from-s\n"
+    }
+   }
+  },
+  "jsonAttached": {
+   "action": "attached",
+   "attached": {
+    "stderr": " Network jsonattached_default  Creating\n Network jsonattached_default  Created\n Container jsonattached-s-1  Creating\n Container jsonattached-s-1  Created\n",
+    "stdout": "Attaching to s-1\ns-1  | hello-from-s\ns-1  | second-line\n\n\u001b[Ks-1 exited with code 0\n"
+   },
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": null,
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n",
+   "inspect": {
+    "id": "46ee8764f3ca",
+    "log": {
+     "Config": {},
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "jsonFileNoOptions": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file"
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n",
+   "inspect": {
+    "id": "7d772ef6fcb8",
+    "log": {
+     "Config": {},
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "jsonFileRotation": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "3",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n",
+   "inspect": {
+    "id": "5a187dc90b4e",
+    "log": {
+     "Config": {
+      "max-file": "3",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "localDriver": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "local"
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: local\n",
+   "inspect": {
+    "id": "0085da8911a8",
+    "log": {
+     "Config": {},
+     "Type": "local"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "localRotation": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "local",
+     "options": {
+      "max-file": "3",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: local\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n",
+   "inspect": {
+    "id": "bd958a7df1b7",
+    "log": {
+     "Config": {
+      "max-file": "3",
+      "max-size": "10m"
+     },
+     "Type": "local"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "localRotationDiscards": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "local",
+     "options": {
+      "max-file": "2",
+      "max-size": "4k"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"i=0; while [ $$i -lt 400 ]; do echo line-$$i-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; i=$$((i+1)); done\"]\n    logging:\n      driver: local\n      options:\n        max-size: \"4k\"\n        max-file: \"2\"\n",
+   "inspect": {
+    "id": "7c1d8cac6d6f",
+    "log": {
+     "Config": {
+      "max-file": "2",
+      "max-size": "4k"
+     },
+     "Type": "local"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 59,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    },
+    "docker": {
+     "bytes": 6195,
+     "error": "",
+     "exit": 0,
+     "lines": 59,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+   }
+  },
+  "localTypo": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "local",
+     "options": {
+      "max_size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max_size' for log driver local",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: local\n      options:\n        max_size: \"10m\"\n",
+   "inspect": null
+  },
+  "maxFileOnSyslog": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "syslog",
+     "options": {
+      "max-file": "3",
+      "syslog-address": "udp://127.0.0.1:514"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max-file' for syslog log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: syslog\n      options:\n        syslog-address: \"udp://127.0.0.1:514\"\n        max-file: \"3\"\n",
+   "inspect": null
+  },
+  "maxFileOnlyKeeps": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "2"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"i=0; while [ $$i -lt 400 ]; do echo line-$$i-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; i=$$((i+1)); done\"]\n    logging:\n      driver: json-file\n      options:\n        max-file: \"2\"\n",
+   "inspect": {
+    "id": "2f524ed0f273",
+    "log": {
+     "Config": {
+      "max-file": "2"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 400,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    },
+    "docker": {
+     "bytes": 41890,
+     "error": "",
+     "exit": 0,
+     "lines": 400,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+   }
+  },
+  "maxFileTypo": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10m",
+      "max_file": "3"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max_file' for json-file log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max_file: \"3\"\n",
+   "inspect": null
+  },
+  "maxFileWithoutSize": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "3"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-file: \"3\"\n",
+   "inspect": {
+    "id": "3984da1ee03e",
+    "log": {
+     "Config": {
+      "max-file": "3"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "maxFileZero": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "0",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: failed to create task for container: failed to initialize logging driver: max-file cannot be less than 1",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"0\"\n",
+   "inspect": {
+    "id": "b811939c85c0",
+    "log": {
+     "Config": {
+      "max-file": "0",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "failed to create task for container: failed to initialize logging driver: max-file cannot be less than 1",
+     "ExitCode": 128,
+     "Status": "created"
+    }
+   }
+  },
+  "maxFileZeroCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "0",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"0\"\n",
+   "inspect": {
+    "id": "8b3a448b6b7b",
+    "log": {
+     "Config": {
+      "max-file": "0",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "created"
+    }
+   }
+  },
+  "maxSizeOnAwslogs": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "awslogs",
+     "options": {
+      "awslogs-region": "eu-west-1",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max-size' for awslogs log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: awslogs\n      options:\n        awslogs-region: \"eu-west-1\"\n        max-size: \"10m\"\n",
+   "inspect": null
+  },
+  "maxSizeOnFluentd": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "fluentd",
+     "options": {
+      "fluentd-async": "true",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max-size' for fluentd log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: fluentd\n      options:\n        fluentd-async: \"true\"\n        max-size: \"10m\"\n",
+   "inspect": null
+  },
+  "maxSizeOnGelf": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "gelf",
+     "options": {
+      "gelf-address": "udp://127.0.0.1:12201",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt \"max-size\" for gelf log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: gelf\n      options:\n        gelf-address: \"udp://127.0.0.1:12201\"\n        max-size: \"10m\"\n",
+   "inspect": null
+  },
+  "maxSizeOnNone": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "none",
+     "options": {
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: none\n      options:\n        max-size: \"10m\"\n",
+   "inspect": {
+    "id": "a823c5997d11",
+    "log": {
+     "Config": {
+      "max-size": "10m"
+     },
+     "Type": "none"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "maxSizeOnSplunk": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "splunk",
+     "options": {
+      "max-size": "10m",
+      "splunk-token": "t",
+      "splunk-url": "http://127.0.0.1:8088"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max-size' for splunk log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: splunk\n      options:\n        splunk-url: \"http://127.0.0.1:8088\"\n        splunk-token: \"t\"\n        max-size: \"10m\"\n",
+   "inspect": null
+  },
+  "maxSizeOnSyslog": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "syslog",
+     "options": {
+      "max-size": "10m",
+      "syslog-address": "udp://127.0.0.1:514"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max-size' for syslog log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: syslog\n      options:\n        syslog-address: \"udp://127.0.0.1:514\"\n        max-size: \"10m\"\n",
+   "inspect": null
+  },
+  "maxSizeOnSyslogCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "syslog",
+     "options": {
+      "max-size": "10m",
+      "syslog-address": "udp://127.0.0.1:514"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max-size' for syslog log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: syslog\n      options:\n        syslog-address: \"udp://127.0.0.1:514\"\n        max-size: \"10m\"\n",
+   "inspect": null
+  },
+  "modeTypo": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "mode": "nonblocking"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: logger: logging mode not supported: nonblocking",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        mode: nonblocking\n",
+   "inspect": null
+  },
+  "noRotationKeeps": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": null,
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"i=0; while [ $$i -lt 400 ]; do echo line-$$i-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; i=$$((i+1)); done\"]\n",
+   "inspect": {
+    "id": "d6a762b09608",
+    "log": {
+     "Config": {},
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 400,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    },
+    "docker": {
+     "bytes": 41890,
+     "error": "",
+     "exit": 0,
+     "lines": 400,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+   }
+  },
+  "nonBlocking": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-buffer-size": "4m",
+      "mode": "non-blocking"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        mode: non-blocking\n        max-buffer-size: \"4m\"\n",
+   "inspect": {
+    "id": "af7c9713cd82",
+    "log": {
+     "Config": {
+      "max-buffer-size": "4m",
+      "mode": "non-blocking"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "noneAttached": {
+   "action": "attached",
+   "attached": {
+    "stderr": " Network noneattached_default  Creating\n Network noneattached_default  Created\n Container noneattached-s-1  Creating\n Container noneattached-s-1  Created\n",
+    "stdout": "Attaching to s-1\ns-1  | hello-from-s\ns-1  | second-line\n\n\u001b[Ks-1 exited with code 0\n"
+   },
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "none"
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: none\n",
+   "inspect": {
+    "id": "d250d89d48d8",
+    "log": {
+     "Config": {},
+     "Type": "none"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "noneDriver": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "none"
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: none\n",
+   "inspect": {
+    "id": "789383cf25ef",
+    "log": {
+     "Config": {},
+     "Type": "none"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "warning: \"Can't retrieve logs for \\\"nonedriver-s-1\\\": Error response from daemon: configured logging driver does not support reading\"",
+     "exit": 0,
+     "lines": 0,
+     "stdout": ""
+    },
+    "docker": {
+     "bytes": 0,
+     "error": "Error response from daemon: configured logging driver does not support reading",
+     "exit": 1,
+     "lines": 0,
+     "stdout": ""
+    }
+   }
+  },
+  "optionsWithoutDriver": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "options": {
+      "max-file": "3",
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n",
+   "inspect": {
+    "id": "61e071db908e",
+    "log": {
+     "Config": {
+      "max-file": "3",
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "rotationDiscards": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-file": "2",
+      "max-size": "4k"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"i=0; while [ $$i -lt 400 ]; do echo line-$$i-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; i=$$((i+1)); done\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"4k\"\n        max-file: \"2\"\n",
+   "inspect": {
+    "id": "72e6e6d05d23",
+    "log": {
+     "Config": {
+      "max-file": "2",
+      "max-size": "4k"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 28,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    },
+    "docker": {
+     "bytes": 2940,
+     "error": "",
+     "exit": 0,
+     "lines": 28,
+     "stdout": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-397-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-398-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-399-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+   }
+  },
+  "sizeG": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "1g"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"1g\"\n",
+   "inspect": {
+    "id": "23f652cfd80a",
+    "log": {
+     "Config": {
+      "max-size": "1g"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "sizeGi": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "1Gi"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: failed to create task for container: failed to initialize logging driver: invalid suffix: 'gi'",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"1Gi\"\n",
+   "inspect": {
+    "id": "06729968aee8",
+    "log": {
+     "Config": {
+      "max-size": "1Gi"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "failed to create task for container: failed to initialize logging driver: invalid suffix: 'gi'",
+     "ExitCode": 128,
+     "Status": "created"
+    }
+   }
+  },
+  "sizeK": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "512k"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"512k\"\n",
+   "inspect": {
+    "id": "7df2002892e8",
+    "log": {
+     "Config": {
+      "max-size": "512k"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "sizeLowerM": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n",
+   "inspect": {
+    "id": "c49f56f909ee",
+    "log": {
+     "Config": {
+      "max-size": "10m"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "sizeMB": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10MB"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10MB\"\n",
+   "inspect": {
+    "id": "9614526e4797",
+    "log": {
+     "Config": {
+      "max-size": "10MB"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "sizeMi": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10Mi"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: failed to create task for container: failed to initialize logging driver: invalid suffix: 'mi'",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10Mi\"\n",
+   "inspect": {
+    "id": "ff1e7373177f",
+    "log": {
+     "Config": {
+      "max-size": "10Mi"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "failed to create task for container: failed to initialize logging driver: invalid suffix: 'mi'",
+     "ExitCode": 128,
+     "Status": "created"
+    }
+   }
+  },
+  "sizeMiB": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10MiB"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10MiB\"\n",
+   "inspect": {
+    "id": "f561c522c7d6",
+    "log": {
+     "Config": {
+      "max-size": "10MiB"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "sizeMiCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10Mi"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10Mi\"\n",
+   "inspect": {
+    "id": "2b23bf86b55c",
+    "log": {
+     "Config": {
+      "max-size": "10Mi"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "created"
+    }
+   }
+  },
+  "sizePlain": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "1024"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"1024\"\n",
+   "inspect": {
+    "id": "7391bdae6809",
+    "log": {
+     "Config": {
+      "max-size": "1024"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "sizeSpaced": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10 MB"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10 MB\"\n",
+   "inspect": {
+    "id": "7a8b8f08db17",
+    "log": {
+     "Config": {
+      "max-size": "10 MB"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "sizeUpperM": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max-size": "10M"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10M\"\n",
+   "inspect": {
+    "id": "8ff65bfc96e4",
+    "log": {
+     "Config": {
+      "max-size": "10M"
+     },
+     "Type": "json-file"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   }
+  },
+  "syslogUdp": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "syslog",
+     "options": {
+      "syslog-address": "udp://127.0.0.1:514"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: syslog\n      options:\n        syslog-address: \"udp://127.0.0.1:514\"\n",
+   "inspect": {
+    "id": "cff8ded2ca4d",
+    "log": {
+     "Config": {
+      "syslog-address": "udp://127.0.0.1:514"
+     },
+     "Type": "syslog"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "syslogUdpAgain": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "syslog",
+     "options": {
+      "syslog-address": "udp://127.0.0.1:514"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: syslog\n      options:\n        syslog-address: \"udp://127.0.0.1:514\"\n",
+   "inspect": {
+    "id": "7c3c8a9c73e1",
+    "log": {
+     "Config": {
+      "syslog-address": "udp://127.0.0.1:514"
+     },
+     "Type": "syslog"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "syslogUdpSlow": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "syslog",
+     "options": {
+      "syslog-address": "udp://127.0.0.1:514"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; sleep 1; echo second-line; sleep 1\"]\n    logging:\n      driver: syslog\n      options:\n        syslog-address: \"udp://127.0.0.1:514\"\n",
+   "inspect": {
+    "id": "272d75f3de6d",
+    "log": {
+     "Config": {
+      "syslog-address": "udp://127.0.0.1:514"
+     },
+     "Type": "syslog"
+    },
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    }
+   },
+   "logs": {
+    "compose": {
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    },
+    "docker": {
+     "bytes": 25,
+     "error": "",
+     "exit": 0,
+     "lines": 2,
+     "stdout": "hello-from-s\nsecond-line\n"
+    }
+   }
+  },
+  "topLevelLogging": {
+   "action": "up",
+   "config": {
+    "error": "validating topLevelLogging/compose.yaml: (root) Additional property logging is not allowed",
+    "exit": 15,
+    "model": null,
+    "warnings": []
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\nlogging:\n  driver: json-file\n"
+  },
+  "typoOption": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max_size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max_size' for json-file log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max_size: \"10m\"\n",
+   "inspect": null
+  },
+  "typoOptionCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "json-file",
+     "options": {
+      "max_size": "10m"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: unknown log opt 'max_size' for json-file log driver",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: json-file\n      options:\n        max_size: \"10m\"\n",
+   "inspect": null
+  },
+  "unknownDriver": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "driver": "loki",
+     "options": {
+      "loki-url": "http://127.0.0.1:3100/loki/api/v1/push"
+     }
+    },
+    "warnings": []
+   },
+   "create": {
+    "error": "Error response from daemon: error looking up logging plugin loki: plugin \"loki\" not found",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"echo hello-from-s; echo second-line\"]\n    logging:\n      driver: loki\n      options:\n        loki-url: \"http://127.0.0.1:3100/loki/api/v1/push\"\n",
+   "inspect": null
+  }
+ },
+ "compose": "2.32.4",
+ "daemonDefault": "json-file",
+ "engine": "27.4.0"
+}

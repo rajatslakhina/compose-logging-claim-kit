@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8b949e"/></marker></defs>
+<rect width="1180" height="560" fill="#0d1117"/>
+<text x="20" y="34" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="bold">ComposeLoggingClaimKit &#8212; what an answer says about a Compose service&#8217;s logging</text>
+<rect x="20" y="60" width="270" height="130" rx="8" fill="#1f2937" stroke="#30363d"/>
+<text x="32" y="82" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">Answer&#160;+&#160;question</text>
+<text x="32" y="104" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">prose&#160;sentences&#160;and&#160;lists</text>
+<text x="32" y="121" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">fenced&#160;compose&#160;files</text>
+<text x="32" y="138" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">earlier&#160;turns&#160;(LoggingLedger)</text>
+<rect x="330" y="60" width="330" height="130" rx="8" fill="#1e3a5f" stroke="#30363d"/>
+<text x="342" y="82" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">SceneReader</text>
+<text x="342" y="104" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">gate:&#160;Docker&#160;+&#160;logging&#160;words</text>
+<text x="342" y="121" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">max-size&#160;/&#160;json-file&#160;=&#160;container&#160;logs</text>
+<text x="342" y="138" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">k8s,&#160;logrotate,&#160;app&#160;loggers:</text>
+<text x="342" y="155" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">&#160;&#160;only&#160;sentences&#160;naming&#160;Docker</text>
+<text x="342" y="172" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">Compose&#160;v1&#160;/&#160;podman&#160;/&#160;Swarm:&#160;silent</text>
+<rect x="700" y="60" width="460" height="130" rx="8" fill="#3b2f5e" stroke="#30363d"/>
+<text x="712" y="82" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">Measured:&#160;Compose&#160;2.32.4,&#160;Engine&#160;27.4&#160;(65&#160;cases)</text>
+<text x="712" y="104" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">config&#160;--format&#160;json,&#160;then&#160;create&#160;/&#160;up&#160;-d</text>
+<text x="712" y="121" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">docker&#160;inspect:&#160;LogConfig,&#160;State</text>
+<text x="712" y="138" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">docker&#160;logs&#160;+&#160;docker&#160;compose&#160;logs</text>
+<text x="712" y="155" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">cached&#160;swift:6.0&#160;image,&#160;no&#160;pulls</text>
+<rect x="20" y="250" width="560" height="150" rx="8" fill="#14532d" stroke="#30363d"/>
+<text x="32" y="272" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">Statements&#160;(27&#160;facts,&#160;FactReader)</text>
+<text x="32" y="294" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">subject&#160;+&#160;needed&#160;words&#160;+&#160;polarity&#160;phrase</text>
+<text x="32" y="311" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">negated&#160;phrases&#160;listed&#160;with&#160;the&#160;opposite&#160;kind</text>
+<text x="32" y="328" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">history&#160;and&#160;"unless"&#160;clauses&#160;state&#160;nothing</text>
+<text x="32" y="345" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">pronouns,&#160;conditions,&#160;short&#160;replies</text>
+<text x="32" y="362" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">CI&#160;"deploy"&#160;and&#160;"logs"&#160;talk&#160;left&#160;alone</text>
+<rect x="600" y="250" width="560" height="150" rx="8" fill="#14532d" stroke="#30363d"/>
+<text x="612" y="272" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">The&#160;answer's&#160;own&#160;compose&#160;file</text>
+<text x="612" y="294" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">max-size&#160;on&#160;syslog/gelf/fluentd/awslogs/splunk</text>
+<text x="612" y="311" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">max_size,&#160;compress:&#160;true,&#160;10Mi,&#160;max-file:&#160;0</text>
+<text x="612" y="328" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">compress&#160;with&#160;one&#160;file,&#160;gelf&#160;without&#160;address</text>
+<text x="612" y="345" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">mode&#160;typo,&#160;driver_opts,&#160;top-level&#160;logging:</text>
+<text x="612" y="362" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">x-logging&#160;anchors&#160;filled&#160;in&#160;first</text>
+<rect x="20" y="450" width="560" height="90" rx="8" fill="#7c2d12" stroke="#30363d"/>
+<text x="32" y="472" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">LoggingReport</text>
+<text x="32" y="494" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">findings:&#160;holds&#160;/&#160;wrong&#160;+&#160;correction</text>
+<text x="32" y="511" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">verdict:&#160;noClaims&#160;/&#160;verified&#160;/&#160;wrong</text>
+<rect x="600" y="450" width="560" height="90" rx="8" fill="#7c2d12" stroke="#30363d"/>
+<text x="612" y="472" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">LoggingLedger&#160;(actor)</text>
+<text x="612" y="494" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">a&#160;later&#160;turn&#160;without&#160;its&#160;own&#160;marker&#160;keeps&#160;only&#160;repeats</text>
+<text x="612" y="511" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">statistics:&#160;reviews,&#160;claims,&#160;flagged,&#160;repeated</text>
+<line x1="290" y1="125" x2="330" y2="125" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="660" y1="125" x2="700" y2="125" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="495" y1="190" x2="300" y2="250" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="495" y1="190" x2="880" y2="250" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="300" y1="400" x2="300" y2="450" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="880" y1="400" x2="880" y2="450" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+</svg>

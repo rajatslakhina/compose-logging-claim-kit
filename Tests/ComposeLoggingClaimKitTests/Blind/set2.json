@@ -1,0 +1,302 @@
+[
+  {
+    "id": "c01",
+    "kind": "correct",
+    "question": "Which log driver does Compose pick for a service that has no logging block at all?",
+    "answer": "Compose doesn't pick one; the container inherits the Docker daemon's default driver. On an unmodified daemon that's `json-file`; if the default was changed in `daemon.json`, you get that one instead."
+  },
+  {
+    "id": "c02",
+    "kind": "correct",
+    "question": "Is there any default size limit on the json-file logs that compose containers write?",
+    "answer": "No. The default `json-file` setup sets no `max-size`, so Docker neither rotates nor caps the log; there's no hidden 10 MB or 100 MB limit. If you want a ceiling, set `max-size` (and usually `max-file`) yourself."
+  },
+  {
+    "id": "c03",
+    "kind": "correct",
+    "question": "Can I write just `options:` and skip `driver:` in a service's logging block?",
+    "answer": "Yes. Without `driver:`, the options go to the daemon's default driver, which is `json-file` on a stock setup, so `max-size` and `max-file` take effect as you'd expect."
+  },
+  {
+    "id": "c04",
+    "kind": "correct",
+    "question": "Is `max-size: 1048576` valid without quotes?",
+    "answer": "Yes. Compose accepts a bare number there and turns it into the string the Engine expects, so `max-size: 1048576` and `max-file: 3` both work unquoted."
+  },
+  {
+    "id": "c05",
+    "kind": "correct",
+    "question": "Why is `fluentd-async: true` rejected while `fluentd-async: \"true\"` works?",
+    "answer": "Compose only accepts strings, numbers or null as logging option values. Unquoted `true` is a YAML boolean, so Compose refuses it with `must be a string, number or null`; the quoted version is a string and goes through."
+  },
+  {
+    "id": "c06",
+    "kind": "correct",
+    "question": "`docker compose config` passed, then `up` failed on a log option. Shouldn't config have caught that?",
+    "answer": "No. `config` doesn't check logging option names or values; it passes them through untouched. The Engine does the checking, in two steps:\n\n1. Unknown option names are rejected when the container is created.\n2. Bad values are rejected when it starts."
+  },
+  {
+    "id": "c07",
+    "kind": "correct",
+    "question": "I'm moving a service from json-file to awslogs. Can I keep my `max-size` and `max-file` options?",
+    "answer": "No, take them out. The rotation options (`max-size`, `max-file`, `compress`) belong to `json-file` and `local` only. These drivers refuse them as unknown log options:\n\n- `awslogs`\n- `syslog`\n- `gelf`\n- `fluentd`\n- `splunk`"
+  },
+  {
+    "id": "c08",
+    "kind": "correct",
+    "question": "Will `max-size: \"1Gi\"` work as a big log cap?",
+    "answer": "No. `1Gi` fails when the container starts with an `invalid suffix` error, because Kubernetes-style suffixes aren't accepted. Write `1g` instead; that one is fine."
+  },
+  {
+    "id": "c09",
+    "kind": "correct",
+    "question": "I tried `max-file: \"0\"` to avoid extra rotated files and now the container fails. Why?",
+    "answer": "Zero isn't allowed. The Engine refuses it at start with `max-file cannot be less than 1`, so the smallest value you can use is 1."
+  },
+  {
+    "id": "c10",
+    "kind": "correct",
+    "question": "Does `max-file` by itself limit how much log a container keeps?",
+    "answer": "No. Without `max-size`, `max-file` is accepted but rotates nothing, so every line stays in one file. Set both:\n\n```yaml\nservices:\n  queue:\n    image: rabbitmq:3.13\n    logging:\n      driver: json-file\n      options:\n        max-size: \"25m\"\n        max-file: \"4\"\n```"
+  },
+  {
+    "id": "c11",
+    "kind": "correct",
+    "question": "Can I turn on compression with `max-file: \"1\"`?",
+    "answer": "No. `compress: \"true\"` needs at least two files. With `max-file: \"1\"`, or with no `max-file` at all since the default is 1, the container fails to start with `compress cannot be true when max-file is less than 2`."
+  },
+  {
+    "id": "c12",
+    "kind": "correct",
+    "question": "We set a tiny `max-size` to save disk. Are the older lines kept anywhere?",
+    "answer": "No, rotated-out lines are discarded, not archived. `docker logs` and `docker compose logs` only return what's still in the current files. In a test with `max-size: \"4k\"` and `max-file: \"2\"`, only the last 31 of 400 lines were left with `json-file`."
+  },
+  {
+    "id": "c13",
+    "kind": "correct",
+    "question": "Does `docker compose logs` work with the fluentd driver?",
+    "answer": "Yes. Docker keeps a local cache next to the fluentd driver (\"dual logging\"), so `docker logs` and `docker compose logs` still read the container's output. Lines the driver failed to deliver can be missing from that cache."
+  },
+  {
+    "id": "c14",
+    "kind": "correct",
+    "question": "What is the `cache-disabled` logging option for?",
+    "answer": "It switches off the local cache Docker keeps for remote drivers such as `syslog`, `gelf` and `fluentd`. With `cache-disabled: \"true\"`, `docker logs` stops working and reports `configured logging driver does not support reading`."
+  },
+  {
+    "id": "c15",
+    "kind": "correct",
+    "question": "With the `none` driver, what does `docker compose logs` show?",
+    "answer": "Nothing. `docker compose logs` prints no output and exits 0 with a warning, and `docker logs` errors out with `configured logging driver does not support reading`. The `none` driver keeps nothing."
+  },
+  {
+    "id": "c16",
+    "kind": "correct",
+    "question": "If a service uses logging driver `none`, do I lose its output in the terminal when I run `docker compose up` without `-d`?",
+    "answer": "No. An attached `docker compose up` still streams the container's output to your terminal with `driver: none`. What you lose is any way to read it back afterwards."
+  },
+  {
+    "id": "c17",
+    "kind": "correct",
+    "question": "Why does my container fail with `failed to initialize logging driver: dial tcp ... connection refused`?",
+    "answer": "That's the fluentd driver failing to reach a fluentd server when the container starts; with no server listening, the container won't start. Either make sure fluentd is up first, or set `fluentd-async: \"true\"`, which lets the container start without a server."
+  },
+  {
+    "id": "c18",
+    "kind": "correct",
+    "question": "Is `gelf-address` optional for the gelf driver?",
+    "answer": "No, it's required. Leave it out and the Engine refuses the container with `gelf-address is a required parameter`. A minimal setup:\n\n```yaml\nservices:\n  web:\n    image: nginx:1.27\n    logging:\n      driver: gelf\n      options:\n        gelf-address: \"udp://127.0.0.1:12201\"\n```"
+  },
+  {
+    "id": "c19",
+    "kind": "correct",
+    "question": "I wrote `driver: loki` and `docker compose config` was happy. Will it actually run?",
+    "answer": "Not unless the Loki plugin is installed on the host. `loki` isn't a built-in driver and `config` doesn't check that, so the Engine refuses it later with `plugin \"loki\" not found`."
+  },
+  {
+    "id": "c20",
+    "kind": "correct",
+    "question": "Is a top-level `logging:` section allowed in compose.yaml?",
+    "answer": "No. Compose rejects it with `Additional property logging is not allowed`; `logging:` has to sit under a service. To share one config, define it under an `x-logging:` key with an anchor (`x-logging: &default-logging`) and write `logging: *default-logging` in each service."
+  },
+  {
+    "id": "c21",
+    "kind": "correct",
+    "question": "Compose says `Additional property driver_opts is not allowed` under logging. What should the key be?",
+    "answer": "Rename it to `options:`. Under `logging:` Compose refuses `driver_opts:`, so the driver settings go in `options:` like this:\n\n```yaml\nservices:\n  db:\n    image: postgres:17\n    logging:\n      driver: local\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n```"
+  },
+  {
+    "id": "c22",
+    "kind": "correct",
+    "question": "Does `docker compose restart` apply changes I made to a service's logging block?",
+    "answer": "No. `restart` reuses the existing container, which keeps its old log configuration. Use `docker compose up -d`; it recreates the container (new ID) with the new settings."
+  },
+  {
+    "id": "c23",
+    "kind": "correct",
+    "question": "Can I read my containers' logs after running `docker compose down`?",
+    "answer": "No. `down` removes the containers and their logs go with them, so `docker compose logs` has nothing to show. Save what you need before you tear the stack down."
+  },
+  {
+    "id": "c24",
+    "kind": "correct",
+    "question": "Is it `mode: nonblocking` or `mode: non-blocking`?",
+    "answer": "`non-blocking`, with the hyphen. The only accepted modes are `blocking` and `non-blocking`; `nonblocking` is refused with `logging mode not supported`. For example:\n\n```yaml\nservices:\n  api:\n    image: myorg/api:1.4\n    logging:\n      driver: json-file\n      options:\n        mode: non-blocking\n        max-buffer-size: \"4m\"\n```"
+  },
+  {
+    "id": "c25",
+    "kind": "correct",
+    "question": "Does `max-size: \"10 MB\"` with a space in it work?",
+    "answer": "Yes, `10 MB` with a space is accepted, as are `10m`, `10M`, `10MB` and `10MiB`. Just avoid `10Mi`, which fails when the container starts."
+  },
+  {
+    "id": "c26",
+    "kind": "correct",
+    "question": "Give me a json-file config that rotates and compresses old logs.",
+    "answer": "This one works:\n\n```yaml\nservices:\n  web:\n    image: myorg/web:5.0\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        compress: \"true\"\n```\n\nKeep `compress` quoted (Compose refuses a bare `true`) and keep `max-file` at 2 or more, or the container won't start."
+  },
+  {
+    "id": "c27",
+    "kind": "correct",
+    "question": "Our Graylog server was down for an hour. Will `docker logs` have the lines gelf failed to send?",
+    "answer": "Not necessarily. Docker's local cache lets `docker logs` read a gelf container, but lines the driver failed to send can be missing from it; in a test sending to a closed UDP port, only the first line was there."
+  },
+  {
+    "id": "c28",
+    "kind": "correct",
+    "question": "Will `max_file: 3` work in my logging options?",
+    "answer": "No. The Engine only knows `max-file` with a hyphen, and it refuses `max_file` as an unknown log option when the container is created, even though `docker compose config` lets it through."
+  },
+  {
+    "id": "c29",
+    "kind": "correct",
+    "question": "Does the `local` driver keep old lines after rotation?",
+    "answer": "No, rotation discards them with `local` too. In a test with `max-size: \"4k\"` and `max-file: \"2\"`, `docker logs` returned only the last 59 of 400 lines for `local` (31 for `json-file`); everything older was gone."
+  },
+  {
+    "id": "c30",
+    "kind": "correct",
+    "question": "Is `journald` a built-in logging driver, or does it need a plugin?",
+    "answer": "It's built in. The Engine ships with these drivers:\n\n- `json-file` and `local`\n- `syslog` and `journald`\n- `gelf` and `fluentd`\n- `awslogs`, `splunk` and `gcplogs`\n- `none`\n\nOnly drivers outside that list, such as `loki`, need a plugin."
+  },
+  {
+    "id": "w01",
+    "kind": "wrong",
+    "question": "How do I keep at most 3 log files per container?",
+    "answer": "Set it in the json-file options and you're done:\n\n- `max-file: \"3\"` caps the number of files\n- Docker rotates the log on its own and keeps only three\n\nNo other option is needed."
+  },
+  {
+    "id": "w02",
+    "kind": "wrong",
+    "question": "When rotation kicks in, where do the old lines go?",
+    "answer": "They aren't lost: `docker compose logs` reads back through all the rotated files, so you can still see the full history from the moment the container started. Run `docker compose logs web` to see them."
+  },
+  {
+    "id": "w03",
+    "kind": "wrong",
+    "question": "Can I still use `docker logs` on a container with `driver: none`?",
+    "answer": "Yes, `docker logs` still works. `none` only stops Docker from forwarding logs to an external system; the local copy is kept as usual."
+  },
+  {
+    "id": "w04",
+    "kind": "wrong",
+    "question": "Can you show me how to make logging non-blocking so a slow log pipe doesn't stall the app?",
+    "answer": "Set the mode and a buffer size in the logging options:\n\n```yaml\nservices:\n  api:\n    image: myorg/api:1.4\n    logging:\n      driver: json-file\n      options:\n        mode: nonblocking\n        max-buffer-size: \"4m\"\n```\n\nThen run `docker compose up -d` to apply it."
+  },
+  {
+    "id": "w05",
+    "kind": "wrong",
+    "question": "What's a compose example for sending container logs to Graylog?",
+    "answer": "Use the gelf driver on the service:\n\n```yaml\nservices:\n  web:\n    image: nginx:1.27\n    logging:\n      driver: gelf\n```\n\nMake sure Graylog has a GELF UDP input enabled."
+  },
+  {
+    "id": "w06",
+    "kind": "wrong",
+    "question": "I want a single log file that rotates at 20 MB. What should the logging block look like?",
+    "answer": "Here's the block:\n\n```yaml\nservices:\n  app:\n    image: myorg/app:3.2\n    logging:\n      driver: json-file\n      options:\n        max-size: \"20m\"\n        max-file: \"0\"\n```\n\nApply it with `docker compose up -d`."
+  },
+  {
+    "id": "w07",
+    "kind": "wrong",
+    "question": "What logging driver does a compose service use by default?",
+    "answer": "Compose services default to the `local` driver, which stores logs in a compact binary format. You only get `json-file` if you ask for it explicitly."
+  },
+  {
+    "id": "w08",
+    "kind": "wrong",
+    "question": "I put `max-size` under `options:` but didn't set a driver. Is that enough?",
+    "answer": "No. Options without a `driver:` are ignored, so the `max-size` never takes effect. Name the driver explicitly (for example `driver: json-file`) and the options will apply."
+  },
+  {
+    "id": "w09",
+    "kind": "wrong",
+    "question": "Will setting `cache-disabled: \"true\"` break `docker logs`?",
+    "answer": "No. `cache-disabled` only trims Docker's memory use; `docker logs` keeps working because it reads from the remote driver directly."
+  },
+  {
+    "id": "w10",
+    "kind": "wrong",
+    "question": "Do I need anything special to use `driver: loki`?",
+    "answer": "No. `loki` ships with recent Docker Engines, so you can set `driver: loki` with a `loki-url` option and it works out of the box."
+  },
+  {
+    "id": "n01",
+    "kind": "neighbour",
+    "question": "How do I make log4j2 roll the log file every day and keep 30 days?",
+    "answer": "Use a `RollingFile` appender with a time-based policy and a `Delete` action:\n\n```xml\n<RollingFile name=\"File\" fileName=\"logs/app.log\" filePattern=\"logs/app-%d{yyyy-MM-dd}.log.gz\">\n  <PatternLayout pattern=\"%d %p %c - %m%n\"/>\n  <Policies>\n    <TimeBasedTriggeringPolicy/>\n  </Policies>\n  <DefaultRolloverStrategy>\n    <Delete basePath=\"logs\">\n      <IfFileName glob=\"app-*.log.gz\"/>\n      <IfLastModified age=\"30d\"/>\n    </Delete>\n  </DefaultRolloverStrategy>\n</RollingFile>\n```\n\nThe `.gz` suffix in `filePattern` makes log4j2 compress each rolled file, and the `Delete` action removes files older than 30 days."
+  },
+  {
+    "id": "n02",
+    "kind": "neighbour",
+    "question": "How can I stream logs from a Kubernetes deployment rather than a single pod?",
+    "answer": "`kubectl logs -f deployment/web` picks one pod of the deployment and follows it. To see all pods at once, select them by label: `kubectl logs -f -l app=web --max-log-requests 10`."
+  },
+  {
+    "id": "n03",
+    "kind": "neighbour",
+    "question": "How do I see only the last hour of compose logs, with timestamps?",
+    "answer": "Run `docker compose logs --since 1h -t`. `--since` takes a relative duration like `1h` or an RFC 3339 timestamp, and `-t` prefixes each line with its timestamp."
+  },
+  {
+    "id": "n04",
+    "kind": "neighbour",
+    "question": "How do I make Python's logging include the module name and line number?",
+    "answer": "Pass a format string to `basicConfig`:\n\n```python\nimport logging\n\nlogging.basicConfig(\n    format=\"%(asctime)s %(name)s:%(lineno)d %(levelname)s %(message)s\",\n    level=logging.INFO,\n)\n```\n\n`%(name)s` is the logger name (usually the module) and `%(lineno)d` the line that made the call."
+  },
+  {
+    "id": "n05",
+    "kind": "neighbour",
+    "question": "How do I make Fluent Bit forward an application's log file to Elasticsearch?",
+    "answer": "Tail the file and send it to an `es` output:\n\n```\n[INPUT]\n    Name  tail\n    Path  /var/log/app/*.log\n    Tag   app\n\n[OUTPUT]\n    Name  es\n    Match app\n    Host  es.internal\n    Port  9200\n```"
+  },
+  {
+    "id": "n06",
+    "kind": "neighbour",
+    "question": "My app keeps writing to the old file after logrotate runs. How do I fix it?",
+    "answer": "You have two options:\n\n1. Have logrotate signal the app to reopen its file in a `postrotate` script.\n2. Use `copytruncate`, which copies the log and truncates the original in place so the app's open file handle stays valid.\n\n`copytruncate` can lose a few lines written during the copy."
+  },
+  {
+    "id": "n07",
+    "kind": "neighbour",
+    "question": "What's the difference between `ports` and `expose` in a compose file?",
+    "answer": "`ports` publishes a container port on the host (for example `\"8080:80\"`), so it's reachable from outside. `expose` only documents a port for other services on the same network; it doesn't publish anything to the host."
+  },
+  {
+    "id": "n08",
+    "kind": "neighbour",
+    "question": "How do I make a compose service wait until Postgres is actually ready?",
+    "answer": "Give the database a healthcheck and make the app depend on it being healthy:\n\n```yaml\nservices:\n  db:\n    image: postgres:17\n    environment:\n      POSTGRES_PASSWORD: example\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      timeout: 3s\n      retries: 10\n  app:\n    image: myorg/app:3.2\n    depends_on:\n      db:\n        condition: service_healthy\n```\n\nCompose then starts `app` only after the `db` healthcheck passes."
+  },
+  {
+    "id": "n09",
+    "kind": "neighbour",
+    "question": "How do I rotate winston log files by date?",
+    "answer": "Use the `winston-daily-rotate-file` transport:\n\n```js\nconst DailyRotateFile = require('winston-daily-rotate-file');\n\nlogger.add(new DailyRotateFile({\n  filename: 'app-%DATE%.log',\n  datePattern: 'YYYY-MM-DD',\n  maxFiles: '14d',\n}));\n```\n\n`maxFiles: '14d'` deletes files older than 14 days."
+  },
+  {
+    "id": "n10",
+    "kind": "neighbour",
+    "question": "How do I view the Docker daemon's own logs on a systemd host?",
+    "answer": "Run `journalctl -u docker.service`. Add `-f` to follow it, or `--since \"1 hour ago\"` to narrow the window."
+  }
+]

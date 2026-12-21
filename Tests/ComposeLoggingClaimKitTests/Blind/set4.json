@@ -1,0 +1,302 @@
+[
+  {
+    "id": "c01",
+    "kind": "correct",
+    "question": "The compose files I inherited use `log_driver: syslog`. If I just drop that line and add no logging config at all, what driver does the container end up with?",
+    "answer": "Years ago, Compose file format v1 used per-service `log_driver` and `log_opt` keys; today the same thing lives under `logging:` with `driver:` and `options:`. If a service has no `logging:` key at all, the container gets the daemon's default driver, which is `json-file` on a stock install."
+  },
+  {
+    "id": "c02",
+    "kind": "correct",
+    "question": "Does Docker cap the default json-file log at 100 MB?",
+    "answer": "No — the default json-file log isn't rotated or capped at all."
+  },
+  {
+    "id": "c03",
+    "kind": "correct",
+    "question": "Can I set `max-size` under `logging.options` without naming a driver?",
+    "answer": "Yes. `options:` without `driver:` are applied to the daemon's default driver, which is `json-file` on a stock install:\n\n```yaml\nservices:\n  web:\n    image: nginx:1.27\n    logging:\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n```"
+  },
+  {
+    "id": "c04",
+    "kind": "correct",
+    "question": "Do I have to quote the number in `max-file`? My linter keeps complaining about it.",
+    "answer": "No. A bare number such as `max-file: 3` is accepted; Compose turns it into a string for you. This works as written:\n\n```yaml\nservices:\n  api:\n    image: myapp:latest\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: 3\n```"
+  },
+  {
+    "id": "c05",
+    "kind": "correct",
+    "question": "I want rotated logs compressed. Compose rejects my file with `must be a string, number or null` on the compress line. What's wrong?",
+    "answer": "You wrote `compress: true` unquoted, which is a YAML boolean, and Compose refuses booleans as option values. Quote it. Also keep `max-file` at 2 or more, because compress needs it:\n\n```yaml\nservices:\n  api:\n    image: myapp:latest\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        compress: \"true\"\n```"
+  },
+  {
+    "id": "c06",
+    "kind": "correct",
+    "question": "Our CI pipeline runs `docker compose config` as a lint step. Will that catch a typo like `max-szie` in the logging options?",
+    "answer": "No. Back when Compose was the Python `docker-compose` v1 tool, this step was `docker-compose config`. Today's `docker compose config` doesn't check logging option names or values, so the typo passes the lint step. The Engine catches it later: it checks option names when the container is created and option values when it starts."
+  },
+  {
+    "id": "c07",
+    "kind": "correct",
+    "question": "I'm moving a service to syslog. Should I also add `restart: always`, and can I keep `max-size: \"10m\"` in the options?",
+    "answer": "Drop `max-size`: the syslog driver refuses it (`unknown log opt 'max-size' for syslog log driver`)."
+  },
+  {
+    "id": "c08",
+    "kind": "correct",
+    "question": "We copy limits from our Kubernetes manifests. Is `max-size: \"10Mi\"` fine in a compose file?",
+    "answer": "No. Kubernetes-style suffixes are refused when the container starts (`invalid suffix: 'mi'`), and `1Gi` fails the same way. Write `10m`, `10M` or `10MiB` instead; those are accepted."
+  },
+  {
+    "id": "c09",
+    "kind": "correct",
+    "question": "Can I set `max-file: \"0\"` so no old files are kept?",
+    "answer": "No — it's refused at start: `max-file cannot be less than 1`."
+  },
+  {
+    "id": "c10",
+    "kind": "correct",
+    "question": "I set only `max-file: \"5\"` on our json-file service to keep disk use down. Is that enough?",
+    "answer": "No. Without `max-size`, `max-file` rotates nothing. Compose and the Engine accept it, but no file is ever rotated and every line the container writes stays in the log."
+  },
+  {
+    "id": "c11",
+    "kind": "correct",
+    "question": "My container won't start: `compress cannot be true when max-file is less than 2`. I only set `max-size: \"10m\"` and `compress: \"true\"`.",
+    "answer": "With no `max-file`, the default is 1, so `compress: \"true\"` stops the container from starting. Add `max-file` of 2 or more:\n\n```yaml\nservices:\n  worker:\n    image: worker:1.4\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"2\"\n        compress: \"true\"\n```"
+  },
+  {
+    "id": "c12",
+    "kind": "correct",
+    "question": "Once json-file rotation kicks in, are the older lines archived somewhere I can read later?",
+    "answer": "No. Rotation discards them. When a file rotates out, its lines are gone, and `docker logs` and `docker compose logs` only return what is still in the files Docker kept."
+  },
+  {
+    "id": "c13",
+    "kind": "correct",
+    "question": "I remember `docker logs` not working at all when a container logged to syslog. Is that still the case?",
+    "answer": "That was the case in Docker 19.03 and earlier. Today `docker logs` and `docker compose logs` still read a container that logs to syslog, because Docker keeps a local cache of the output (dual logging). Lines the driver failed to send can be missing from that cache, though."
+  },
+  {
+    "id": "c14",
+    "kind": "correct",
+    "question": "We ship everything with gelf. How do I stop Docker keeping its own local copy of the logs?",
+    "answer": "In Docker 19.03 and earlier there was no local copy to turn off for gelf; newer releases keep one (dual logging). Add `cache-disabled: \"true\"` to the logging options. That turns the local cache off, and `docker logs` then refuses with `configured logging driver does not support reading`."
+  },
+  {
+    "id": "c15",
+    "kind": "correct",
+    "question": "Will `docker logs` show anything for a service with `driver: none`?",
+    "answer": "No, it refuses: `configured logging driver does not support reading`."
+  },
+  {
+    "id": "c16",
+    "kind": "correct",
+    "question": "If a service uses `driver: none`, do I still see its output when I run `docker compose up` in the foreground?",
+    "answer": "Yes. An attached `docker compose up` (no `-d`) still prints the container's output with `driver: none`. Nothing is kept, though, so you can't read it back later with `docker logs`."
+  },
+  {
+    "id": "c17",
+    "kind": "correct",
+    "question": "Our fluentd aggregator isn't always up when the deploy runs. Old docs mention `fluentd-async-connect` — what should I use?",
+    "answer": "Older Docker releases used `fluentd-async-connect`; it is deprecated in favour of `fluentd-async`. Without it, a fluentd driver with no server listening stops the container from starting (`failed to initialize logging driver: dial tcp ... connection refused`). With `fluentd-async: \"true\"` the container starts anyway:\n\n```yaml\nservices:\n  worker:\n    image: worker:1.4\n    logging:\n      driver: fluentd\n      options:\n        fluentd-address: \"localhost:24224\"\n        fluentd-async: \"true\"\n```"
+  },
+  {
+    "id": "c18",
+    "kind": "correct",
+    "question": "Two things: my healthcheck keeps flapping, and I'm switching the service to gelf. Does gelf need anything special?",
+    "answer": "For gelf: yes, `gelf-address` is required. Without it the driver is refused (`gelf-address is a required parameter`):\n\n```yaml\nservices:\n  api:\n    image: myapp:latest\n    logging:\n      driver: gelf\n      options:\n        gelf-address: \"udp://127.0.0.1:12201\"\n```"
+  },
+  {
+    "id": "c19",
+    "kind": "correct",
+    "question": "Our pipeline logs in to the registry, pulls, then runs `docker compose up -d`. With `driver: loki` it fails with `plugin \"loki\" not found`, even though `docker compose config` passed. Why?",
+    "answer": "`loki` isn't a built-in logging driver, so the Engine refuses it unless the Loki plugin is installed on that Docker host, and `docker compose config` doesn't catch that. Logging in to the registry doesn't install the plugin."
+  },
+  {
+    "id": "c20",
+    "kind": "correct",
+    "question": "I have eight services with identical log settings. Can I declare the logging block once at the top of the file?",
+    "answer": "Not as a top-level `logging:` key: Compose refuses that (`Additional property logging is not allowed`). Compose has accepted `x-` extension fields for years, though, so put the block under `x-logging:` with a YAML anchor and reference it in each service:\n\n```yaml\nx-logging: &default-logging\n  driver: json-file\n  options:\n    max-size: \"10m\"\n    max-file: \"3\"\n\nservices:\n  web:\n    image: nginx:1.27\n    logging: *default-logging\n  api:\n    image: myapp:latest\n    logging: *default-logging\n```"
+  },
+  {
+    "id": "c21",
+    "kind": "correct",
+    "question": "After I change `logging:` in the compose file, does `docker compose restart` give the container the new log settings?",
+    "answer": "No — it keeps the old ones."
+  },
+  {
+    "id": "c22",
+    "kind": "correct",
+    "question": "Is it `driver_opts:` or `options:` under `logging:`?",
+    "answer": "`options:`. Back in Compose file format v1 the per-service key was `log_opt`; today it's `options:` under `logging:`, and `driver_opts:` there is refused."
+  },
+  {
+    "id": "c23",
+    "kind": "correct",
+    "question": "Our deploy job edits the logging options in the compose file and then runs `docker compose restart`. The new `max-size` never shows up in `docker inspect`. What's going on?",
+    "answer": "`docker compose restart` keeps the same container, and with it the old log settings. Have the deploy job run `docker compose up -d` instead: it recreates the container (you'll see a new container ID) with the new logging settings."
+  },
+  {
+    "id": "c24",
+    "kind": "correct",
+    "question": "After `docker compose down`, are the containers' logs still around for `docker compose logs`?",
+    "answer": "No — they're gone."
+  },
+  {
+    "id": "c25",
+    "kind": "correct",
+    "question": "Our app stalls when the log driver is slow. Can json-file run in non-blocking mode with a buffer?",
+    "answer": "Yes. `mode: non-blocking` with `max-buffer-size` is accepted with json-file, and `docker logs` still reads the output:\n\n```yaml\nservices:\n  api:\n    image: myapp:latest\n    logging:\n      driver: json-file\n      options:\n        mode: non-blocking\n        max-buffer-size: \"4m\"\n```"
+  },
+  {
+    "id": "c26",
+    "kind": "correct",
+    "question": "Is `mode: nonblocking` valid?",
+    "answer": "No, it isn't. The only modes are `blocking` and `non-blocking`; `nonblocking` is refused (`logging mode not supported`)."
+  },
+  {
+    "id": "c27",
+    "kind": "correct",
+    "question": "Our CI job runs the integration tests, then greps the test container's logs for errors. We never configured logging. Could older lines get cut off before the grep runs?",
+    "answer": "No. With no `logging:` key the container uses the daemon's default driver, `json-file` on a stock install, and that default setup doesn't rotate or cap the log, so every line the container wrote is still there for the grep."
+  },
+  {
+    "id": "c28",
+    "kind": "correct",
+    "question": "Does `max_size` work as an alias for `max-size`?",
+    "answer": "No, it doesn't."
+  },
+  {
+    "id": "c29",
+    "kind": "correct",
+    "question": "I put `max-size: \"10m\"` on a service that uses `driver: none` and nothing complained. Is something broken?",
+    "answer": "No. The `none` driver accepts `max-size` and ignores it. It keeps nothing anyway: `docker logs` refuses for that container."
+  },
+  {
+    "id": "c30",
+    "kind": "correct",
+    "question": "Does Compose accept `max-size: 1048576` without quotes?",
+    "answer": "Yes, it does."
+  },
+  {
+    "id": "w01",
+    "kind": "wrong",
+    "question": "Do I need to set up log rotation for my containers, or does Docker handle it by default?",
+    "answer": "Docker handles it. The default json-file driver caps each container's log at 100 MB and rotates it, so you don't need to set anything."
+  },
+  {
+    "id": "w02",
+    "kind": "wrong",
+    "question": "How do I gzip rotated logs with json-file?",
+    "answer": "Set `compress` alongside `max-size` and `max-file`:\n\n```yaml\nservices:\n  api:\n    image: myapp:latest\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        compress: true\n```"
+  },
+  {
+    "id": "w03",
+    "kind": "wrong",
+    "question": "Give me a json-file config that caps each log file at about ten megabytes and keeps five files.",
+    "answer": "This does it:\n\n```yaml\nservices:\n  web:\n    image: nginx:1.27\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10Mi\"\n        max-file: \"5\"\n```"
+  },
+  {
+    "id": "w04",
+    "kind": "wrong",
+    "question": "I changed the logging options in the compose file. Is `docker compose restart` enough to apply them?",
+    "answer": "Yes, it is."
+  },
+  {
+    "id": "w05",
+    "kind": "wrong",
+    "question": "If I set only `max-file: \"3\"`, will Docker rotate the logs?",
+    "answer": "Yes, it will — it keeps three files and deletes the older ones."
+  },
+  {
+    "id": "w06",
+    "kind": "wrong",
+    "question": "Can I read a syslog container's output with `docker logs`?",
+    "answer": "No. In Docker 19.03 and earlier `docker logs` didn't work with syslog, and that hasn't changed: `docker logs` still refuses for any container that logs to syslog."
+  },
+  {
+    "id": "w07",
+    "kind": "wrong",
+    "question": "I want the same log settings for all six services without repeating the block in each one.",
+    "answer": "Something like this:\n\n```yaml\nlogging:\n  driver: json-file\n  options:\n    max-size: \"10m\"\n    max-file: \"3\"\n\nservices:\n  web:\n    image: nginx:1.27\n  api:\n    image: myapp:latest\n```"
+  },
+  {
+    "id": "w08",
+    "kind": "wrong",
+    "question": "Rotate at 10m and compress the rotated files — what's the config?",
+    "answer": "Here you go:\n\n```yaml\nservices:\n  worker:\n    image: worker:1.4\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        compress: \"true\"\n```"
+  },
+  {
+    "id": "w09",
+    "kind": "wrong",
+    "question": "Our pipeline runs `docker compose config` before every deploy. Will that catch a bad `max-size` value?",
+    "answer": "Yes. `docker compose config` validates the logging options, so a bad `max-size` fails the pipeline there, before anything is deployed."
+  },
+  {
+    "id": "w10",
+    "kind": "wrong",
+    "question": "Two questions: does the fluentd driver need a server running before the container starts, and how do I set the tag?",
+    "answer": "No — the container starts fine without a fluentd server; it buffers until one shows up."
+  },
+  {
+    "id": "n01",
+    "kind": "neighbour",
+    "question": "The deploy job logs show `unauthorized: authentication required` when it pulls our image. What's missing?",
+    "answer": "The job isn't logged in to the registry. Add a `docker login` step with a CI token before `docker compose pull`."
+  },
+  {
+    "id": "n02",
+    "kind": "neighbour",
+    "question": "Should I use `restart: unless-stopped`, and do I also need `max-size` for a long-running service?",
+    "answer": "`unless-stopped` restarts the container whenever it exits, unless you stopped it yourself."
+  },
+  {
+    "id": "n03",
+    "kind": "neighbour",
+    "question": "My healthcheck is flapping, and later I also want to ship logs to Graylog with gelf. How do I make the healthcheck less twitchy?",
+    "answer": "Raise `interval` and `retries`, and give a slow starter a `start_period`:\n\n```yaml\nservices:\n  api:\n    image: myapp:latest\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost:8080/health\"]\n      interval: 30s\n      timeout: 5s\n      retries: 5\n      start_period: 40s\n```"
+  },
+  {
+    "id": "n04",
+    "kind": "neighbour",
+    "question": "Our CI build logs collapse the Dockerfile steps, so I can't see what a `RUN` printed. How do I get the full output?",
+    "answer": "Pass `--progress=plain` to `docker build`. BuildKit then prints each step's full output instead of the collapsed view."
+  },
+  {
+    "id": "n05",
+    "kind": "neighbour",
+    "question": "How do I make my Python app write its log records to stdout instead of a file?",
+    "answer": "Configure the root logger with a stream handler on stdout, for example `logging.basicConfig(stream=sys.stdout, level=logging.INFO)` at startup."
+  },
+  {
+    "id": "n06",
+    "kind": "neighbour",
+    "question": "How do I follow the logs of just the web service?",
+    "answer": "`docker compose logs -f web`."
+  },
+  {
+    "id": "n07",
+    "kind": "neighbour",
+    "question": "Our app writes its own log files to `./logs` on a bind mount. How should those files be rotated?",
+    "answer": "They are plain files on the host, so rotate them with the host's `logrotate`. Use `copytruncate` if the app keeps the file open and can't reopen it on a signal."
+  },
+  {
+    "id": "n08",
+    "kind": "neighbour",
+    "question": "Is `docker-compose` with a hyphen still maintained?",
+    "answer": "No. Compose v1 stopped getting updates in 2023; use the `docker compose` plugin."
+  },
+  {
+    "id": "n09",
+    "kind": "neighbour",
+    "question": "How do I log in to the registry in CI without putting the password on the command line?",
+    "answer": "Pipe it in: `echo \"$REGISTRY_TOKEN\" | docker login -u ci --password-stdin registry.example.com`."
+  },
+  {
+    "id": "n10",
+    "kind": "neighbour",
+    "question": "In Kubernetes, how do I see the logs of a container that crashed and restarted?",
+    "answer": "`kubectl logs <pod> --previous` shows the previous container's logs."
+  }
+]

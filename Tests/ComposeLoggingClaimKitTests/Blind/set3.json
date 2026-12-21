@@ -1,0 +1,302 @@
+[
+  {
+    "id": "c01",
+    "kind": "correct",
+    "question": "No `logging:` key on my service. Which driver do I get?",
+    "answer": "The daemon's default: `json-file` on a stock install."
+  },
+  {
+    "id": "c02",
+    "kind": "correct",
+    "question": "Does json-file rotate out of the box?",
+    "answer": "No. Without `max-size` it never rotates or caps the log."
+  },
+  {
+    "id": "c03",
+    "kind": "correct",
+    "question": "`options:` with no `driver:` — ignored?",
+    "answer": "No, they apply to the daemon's default driver (`json-file` on stock Docker)."
+  },
+  {
+    "id": "c04",
+    "kind": "correct",
+    "question": "Must I quote `max-file: 3`?",
+    "answer": "No. Compose turns the bare number into a string."
+  },
+  {
+    "id": "c05",
+    "kind": "correct",
+    "question": "`compress: true` or `compress: \"true\"`?",
+    "answer": "Quoted. Compose rejects the unquoted boolean."
+  },
+  {
+    "id": "c06",
+    "kind": "correct",
+    "question": "Does `docker compose config` validate log option values?",
+    "answer": "No. The Engine checks names at create and values at start."
+  },
+  {
+    "id": "c07",
+    "kind": "correct",
+    "question": "`max-size` on the gelf driver?",
+    "answer": "Refused. Rotation options only work with `json-file` and `local`."
+  },
+  {
+    "id": "c08",
+    "kind": "correct",
+    "question": "Is `512k` a valid `max-size`?",
+    "answer": "Yes, `512k` is accepted."
+  },
+  {
+    "id": "c09",
+    "kind": "correct",
+    "question": "Is `max-file: \"0\"` allowed?",
+    "answer": "No. The container fails to start: `max-file cannot be less than 1`."
+  },
+  {
+    "id": "c10",
+    "kind": "correct",
+    "question": "`max-file` without `max-size`?",
+    "answer": "Accepted, but nothing rotates."
+  },
+  {
+    "id": "c11",
+    "kind": "correct",
+    "question": "`compress: \"true\"` with the default `max-file`?",
+    "answer": "Fails at start. It needs `max-file` of 2 or more."
+  },
+  {
+    "id": "c12",
+    "kind": "correct",
+    "question": "Are rotated-out lines archived somewhere?",
+    "answer": "No, they're discarded."
+  },
+  {
+    "id": "c13",
+    "kind": "correct",
+    "question": "Can `docker logs` still read a container using the syslog driver?",
+    "answer": "Yes, via Docker's dual-logging cache, though lines the driver failed to send may be missing."
+  },
+  {
+    "id": "c14",
+    "kind": "correct",
+    "question": "What does `cache-disabled: \"true\"` do?",
+    "answer": "Turns off the local cache; `docker logs` then refuses to read."
+  },
+  {
+    "id": "c15",
+    "kind": "correct",
+    "question": "`docker logs` on a `driver: none` container?",
+    "answer": "Refused: `configured logging driver does not support reading`."
+  },
+  {
+    "id": "c16",
+    "kind": "correct",
+    "question": "`driver: none` — does an attached `compose up` still show output?",
+    "answer": "Yes, it still prints the container's output."
+  },
+  {
+    "id": "c17",
+    "kind": "correct",
+    "question": "fluentd driver while the fluentd server isn't running yet?",
+    "answer": "The container won't start unless you set `fluentd-async: \"true\"`."
+  },
+  {
+    "id": "c18",
+    "kind": "correct",
+    "question": "gelf driver with no options at all?",
+    "answer": "Refused. `gelf-address` is required."
+  },
+  {
+    "id": "c19",
+    "kind": "correct",
+    "question": "Is `loki` a built-in driver?",
+    "answer": "No. Install the plugin, or the Engine refuses it with `plugin \"loki\" not found`."
+  },
+  {
+    "id": "c20",
+    "kind": "correct",
+    "question": "Top-level `logging:` to cover all services?",
+    "answer": "Not allowed. Use an `x-logging` anchor and `logging: *default-logging` in each service."
+  },
+  {
+    "id": "c21",
+    "kind": "correct",
+    "question": "`driver_opts:` under logging?",
+    "answer": "No — the key is `options:`."
+  },
+  {
+    "id": "c22",
+    "kind": "correct",
+    "question": "Will `docker compose restart` apply my new `max-size`?",
+    "answer": "No. Run `docker compose up -d` to recreate the container."
+  },
+  {
+    "id": "c23",
+    "kind": "correct",
+    "question": "Logs after `docker compose down`?",
+    "answer": "Gone. The containers and their logs are removed."
+  },
+  {
+    "id": "c24",
+    "kind": "correct",
+    "question": "`mode: nonblocking` OK?",
+    "answer": "No — `mode: non-blocking`, with the hyphen."
+  },
+  {
+    "id": "c25",
+    "kind": "correct",
+    "question": "`max-size: 10Mi`?",
+    "answer": "No — use `10m` or `10MiB`; `Mi` is an invalid suffix."
+  },
+  {
+    "id": "c26",
+    "kind": "correct",
+    "question": "`max_size` with an underscore?",
+    "answer": "Refused. Use `max-size`."
+  },
+  {
+    "id": "c27",
+    "kind": "correct",
+    "question": "`docker compose logs` with the none driver?",
+    "answer": "Prints nothing and exits 0 with a warning."
+  },
+  {
+    "id": "c28",
+    "kind": "correct",
+    "question": "Minimal rotate-and-compress config?",
+    "answer": "```yaml\nservices:\n  app:\n    image: myorg/app:3.2\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        compress: \"true\"\n```\nKeep `\"true\"` quoted and `max-file` at 2 or more."
+  },
+  {
+    "id": "c29",
+    "kind": "correct",
+    "question": "Is Docker's default log cap 10 MB?",
+    "answer": "There isn't one; the default `json-file` setup keeps every line."
+  },
+  {
+    "id": "c30",
+    "kind": "correct",
+    "question": "Can `docker compose logs` read a gelf container?",
+    "answer": "Yes, from Docker's local cache."
+  },
+  {
+    "id": "w01",
+    "kind": "wrong",
+    "question": "Rotation plus compression in compose?",
+    "answer": "```yaml\nservices:\n  web:\n    image: nginx:1.27\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        compress: true\n```\nThat's all you need."
+  },
+  {
+    "id": "w02",
+    "kind": "wrong",
+    "question": "One logging config for the whole file?",
+    "answer": "Like this:\n```yaml\nlogging:\n  driver: json-file\n  options:\n    max-size: \"10m\"\nservices:\n  web:\n    image: nginx:1.27\n```"
+  },
+  {
+    "id": "w03",
+    "kind": "wrong",
+    "question": "Gzip old container logs?",
+    "answer": "Like so:\n```yaml\nservices:\n  web:\n    image: nginx:1.27\n    logging:\n      driver: json-file\n      options:\n        max-size: \"10m\"\n        max-file: \"1\"\n        compress: \"true\"\n```"
+  },
+  {
+    "id": "w04",
+    "kind": "wrong",
+    "question": "With `driver: none`, does `docker compose up` show anything?",
+    "answer": "No, you see nothing, even attached."
+  },
+  {
+    "id": "w05",
+    "kind": "wrong",
+    "question": "Can I read a service's logs once I've run `down`?",
+    "answer": "Yes, `docker compose logs` still shows them after `down`."
+  },
+  {
+    "id": "w06",
+    "kind": "wrong",
+    "question": "fluentd collector down — will my container start?",
+    "answer": "Yes, the fluentd driver buffers until the server comes up."
+  },
+  {
+    "id": "w07",
+    "kind": "wrong",
+    "question": "`max_file` or `max-file`?",
+    "answer": "Either works; underscores are normalised."
+  },
+  {
+    "id": "w08",
+    "kind": "wrong",
+    "question": "Is `1Gi` OK for `max-size`?",
+    "answer": "Yes, `1Gi` works fine."
+  },
+  {
+    "id": "w09",
+    "kind": "wrong",
+    "question": "Switched to syslog — is `docker logs` dead now?",
+    "answer": "Yes, the syslog driver gives no local reading at all."
+  },
+  {
+    "id": "w10",
+    "kind": "wrong",
+    "question": "Fastest way to apply edited logging options?",
+    "answer": "`docker compose restart` — it reloads the logging config."
+  },
+  {
+    "id": "n01",
+    "kind": "neighbour",
+    "question": "Follow compose logs from the last 10 minutes only?",
+    "answer": "`docker compose logs -f --since 10m`."
+  },
+  {
+    "id": "n02",
+    "kind": "neighbour",
+    "question": "kubectl logs for every pod with a label?",
+    "answer": "`kubectl logs -l app=web --all-containers`."
+  },
+  {
+    "id": "n03",
+    "kind": "neighbour",
+    "question": "Python: rotate the log file at midnight?",
+    "answer": "Use `TimedRotatingFileHandler(\"app.log\", when=\"midnight\", backupCount=7)`."
+  },
+  {
+    "id": "n04",
+    "kind": "neighbour",
+    "question": "log4j2 size-based rollover?",
+    "answer": "A `RollingFile` appender with `<SizeBasedTriggeringPolicy size=\"10 MB\"/>`."
+  },
+  {
+    "id": "n05",
+    "kind": "neighbour",
+    "question": "logrotate: keep 7 compressed copies?",
+    "answer": "`rotate 7` plus `compress` in the stanza."
+  },
+  {
+    "id": "n06",
+    "kind": "neighbour",
+    "question": "Cap journald's disk usage?",
+    "answer": "Set `SystemMaxUse=` in `journald.conf`, then restart `systemd-journald`."
+  },
+  {
+    "id": "n07",
+    "kind": "neighbour",
+    "question": "Compose healthcheck: how often does it run?",
+    "answer": "Set `interval:` under `healthcheck:`, for example `interval: 30s`."
+  },
+  {
+    "id": "n08",
+    "kind": "neighbour",
+    "question": "Fluent Bit: tail an app log file?",
+    "answer": "`[INPUT]` with `Name tail` and `Path /var/log/app/*.log`."
+  },
+  {
+    "id": "n09",
+    "kind": "neighbour",
+    "question": "Restart policy that respects a manual stop?",
+    "answer": "`restart: unless-stopped`."
+  },
+  {
+    "id": "n10",
+    "kind": "neighbour",
+    "question": "Memory limit for a compose service?",
+    "answer": "`deploy.resources.limits.memory: 512M`."
+  }
+]

@@ -1,0 +1,32 @@
+ComposeLoggingClaimKit demo: what an answer says about Docker Compose logging
+
+Answer 1: wrong: 5 claim(s), 5 wrong
+  WRONG defaultRotates, stated true
+  WRONG remoteDriversReadable, stated false
+  WRONG compose file: max-file on the gelf driver
+  WRONG compose file: max-size on the gelf driver
+  WRONG restartAppliesLogging, stated true
+    -> The default `json-file` setup does not rotate: no `max-size` is set and the log grows until you set `max-size` (and `max-file`) yourself. Docker sets no 10 MB or 100 MB cap on it.
+    -> `docker logs` and `docker compose logs` still read a container that logs to `syslog`, `gelf` or `fluentd`: Docker keeps a local copy (dual logging) unless `cache-disabled: "true"` turns it off.
+    -> `max-file` is refused by the `gelf` driver ("unknown log opt"); the rotation options belong to `json-file` and `local`.
+    -> `max-size` is refused by the `gelf` driver ("unknown log opt"); the rotation options belong to `json-file` and `local`.
+    -> `docker compose restart` keeps the old container and its old log settings; `docker compose up -d` recreates the container with the new `logging:` block.
+
+Answer 1, rewritten: verified: 3 claim(s), 0 wrong
+  ok    defaultRotates, stated false
+  ok    remoteDriversReadable, stated true
+  ok    upRecreates, stated true
+
+Follow-up: wrong: 2 claim(s), 2 wrong
+  WRONG bareNumbersAccepted, stated false
+  WRONG topLevelLoggingAccepted, stated true
+    -> A bare number such as `max-file: 3` is accepted: Compose turns it into the string `"3"`. Only YAML booleans (`compress: true`) have to be quoted.
+    -> `logging:` is a service key; at the top of the file Compose refuses it ("Additional property logging is not allowed"). To share one block, put it under `x-logging: &name` and use `logging: *name`.
+
+Follow-up, rewritten: verified: 4 claim(s), 0 wrong
+  ok    bareNumbersAccepted, stated true
+  ok    booleansAccepted, stated false
+  ok    topLevelLoggingAccepted, stated false
+  ok    anchorWorks, stated true
+
+Ledger: 2 reviews, 6 claims, 6 flagged, 1 repeated (the second turn: wrong: 1 claim(s), 1 wrong)
